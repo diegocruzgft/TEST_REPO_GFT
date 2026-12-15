@@ -1,0 +1,1 @@
+# TEST_REPO_GFT – ETL Anexo 2 (SF-059)
