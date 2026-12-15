@@ -6,16 +6,17 @@ BEGIN HEADER
    ToolInstanceID "PRY_PLANOS_SALIDA"
    MDISVersion "1.0"
    Date "2026-12-14"
-   Time "12:00:00"
+   Time "12.00.00"
    ServerVersion "11.7.1.0"
 END HEADER
 BEGIN DSJOB
    Identifier "JOB_EXT_ODS_ANX2"
    DateModified "2026-12-14"
-   TimeModified "12:00:00"
+   TimeModified "12.00.00"
    BEGIN DSRECORD
       Identifier "ROOT"
       OLEType "CJobDefn"
+      Readonly "0"
       Name "JOB_EXT_ODS_ANX2"
       Description "SF-059: extrae transacciones en efectivo de ODS (ADMODS) por fecha de operacion y escribe DS_EXT_ODS_ANX2 (52 columnas varchar 80)."
       JobType "3"
@@ -32,12 +33,14 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0"
       OLEType "CContainerView"
+      Readonly "0"
       Name "V0"
       NextID "3"
    END DSRECORD
    BEGIN DSRECORD
       Identifier "V0S0"
       OLEType "CCustomStage"
+      Readonly "0"
       Name "ORA_EXT_ODS_ANX2"
       StageType "CustomStage"
       NextID "2"
@@ -52,6 +55,7 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0S0P1"
       OLEType "CCustomOutput"
+      Readonly "0"
       Name "LNK_ORA_DS_ODS_ANX2"
       Partner "V0S1|V0S1P1"
       BEGIN DSSUBRECORD
@@ -1462,6 +1466,7 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0S1"
       OLEType "CCustomStage"
+      Readonly "0"
       Name "DS_EXT_ODS_ANX2"
       StageType "PxDataSet"
       NextID "2"
@@ -1472,6 +1477,7 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0S1P1"
       OLEType "CCustomInput"
+      Readonly "0"
       Name "LNK_ORA_DS_ODS_ANX2"
       Partner "V0S0|V0S0P1"
       BEGIN DSSUBRECORD
@@ -2883,10 +2889,11 @@ END DSJOB
 BEGIN DSJOB
    Identifier "JOB_EXT_MDM_ANX2"
    DateModified "2026-12-14"
-   TimeModified "12:00:00"
+   TimeModified "12.00.00"
    BEGIN DSRECORD
       Identifier "ROOT"
       OLEType "CJobDefn"
+      Readonly "0"
       Name "JOB_EXT_MDM_ANX2"
       Description "SF-059: extrae participantes activos con productos, estados y bloqueos de MDM (ADMMDM) y escribe DS_EXT_MDM_ANX2 (23 columnas varchar 80)."
       JobType "3"
@@ -2903,12 +2910,14 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0"
       OLEType "CContainerView"
+      Readonly "0"
       Name "V0"
       NextID "3"
    END DSRECORD
    BEGIN DSRECORD
       Identifier "V0S0"
       OLEType "CCustomStage"
+      Readonly "0"
       Name "ORA_EXT_MDM_ANX2"
       StageType "CustomStage"
       NextID "2"
@@ -2923,6 +2932,7 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0S0P1"
       OLEType "CCustomOutput"
+      Readonly "0"
       Name "LNK_ORA_DS_MDM_ANX2"
       Partner "V0S1|V0S1P1"
       BEGIN DSSUBRECORD
@@ -3550,6 +3560,7 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0S1"
       OLEType "CCustomStage"
+      Readonly "0"
       Name "DS_EXT_MDM_ANX2"
       StageType "PxDataSet"
       NextID "2"
@@ -3560,6 +3571,7 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0S1P1"
       OLEType "CCustomInput"
+      Readonly "0"
       Name "LNK_ORA_DS_MDM_ANX2"
       Partner "V0S0|V0S0P1"
       BEGIN DSSUBRECORD
@@ -4188,10 +4200,11 @@ END DSJOB
 BEGIN DSJOB
    Identifier "JOB_TRF_OBLIGACIONES_ANX2"
    DateModified "2026-12-14"
-   TimeModified "12:00:00"
+   TimeModified "12.00.00"
    BEGIN DSRECORD
       Identifier "ROOT"
       OLEType "CJobDefn"
+      Readonly "0"
       Name "JOB_TRF_OBLIGACIONES_ANX2"
       Description "SF-059: cruza DS_EXT_ODS_ANX2 y DS_EXT_MDM_ANX2 por NRO_PRODUCTO = NUM_PRODUCTO y escribe DS_OBLIGACIONES_ANX2 (75 columnas). Tipo de cruce, normalizacion de llaves y tratamiento de roles pendientes en Kora."
       JobType "3"
@@ -4208,12 +4221,14 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0"
       OLEType "CContainerView"
+      Readonly "0"
       Name "V0"
       NextID "5"
    END DSRECORD
    BEGIN DSRECORD
       Identifier "V0S0"
       OLEType "CCustomStage"
+      Readonly "0"
       Name "DS_EXT_ODS_ANX2"
       StageType "PxDataSet"
       NextID "2"
@@ -4224,6 +4239,7 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0S0P1"
       OLEType "CCustomOutput"
+      Readonly "0"
       Name "LNK_DS_JN_ODS_ANX2"
       Partner "V0S2|V0S2P1"
       BEGIN DSSUBRECORD
@@ -5634,6 +5650,7 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0S1"
       OLEType "CCustomStage"
+      Readonly "0"
       Name "DS_EXT_MDM_ANX2"
       StageType "PxDataSet"
       NextID "2"
@@ -5644,6 +5661,7 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0S1P1"
       OLEType "CCustomOutput"
+      Readonly "0"
       Name "LNK_DS_JN_MDM_ANX2"
       Partner "V0S2|V0S2P2"
       BEGIN DSSUBRECORD
@@ -6271,6 +6289,7 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0S2"
       OLEType "CCustomStage"
+      Readonly "0"
       Name "JN_OBLIGACIONES_ANX2"
       StageType "PxJoin"
       NextID "4"
@@ -6284,6 +6303,7 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0S2P1"
       OLEType "CCustomInput"
+      Readonly "0"
       Name "LNK_DS_JN_ODS_ANX2"
       Partner "V0S0|V0S0P1"
       PartitionType "Hash"
@@ -7697,6 +7717,7 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0S2P2"
       OLEType "CCustomInput"
+      Readonly "0"
       Name "LNK_DS_JN_MDM_ANX2"
       Partner "V0S1|V0S1P1"
       PartitionType "Hash"
@@ -8327,6 +8348,7 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0S2P3"
       OLEType "CCustomOutput"
+      Readonly "0"
       Name "LNK_FN_DS_OBLIGACIONES_ANX2"
       Partner "V0S3|V0S3P1"
       BEGIN DSSUBRECORD
@@ -10358,6 +10380,7 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0S3"
       OLEType "CCustomStage"
+      Readonly "0"
       Name "DS_OBLIGACIONES_ANX2"
       StageType "PxDataSet"
       NextID "2"
@@ -10368,6 +10391,7 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0S3P1"
       OLEType "CCustomInput"
+      Readonly "0"
       Name "LNK_FN_DS_OBLIGACIONES_ANX2"
       Partner "V0S2|V0S2P3"
       BEGIN DSSUBRECORD
@@ -12400,10 +12424,11 @@ END DSJOB
 BEGIN DSJOB
    Identifier "SEQ_ANEXO_2"
    DateModified "2026-12-14"
-   TimeModified "12:00:00"
+   TimeModified "12.00.00"
    BEGIN DSRECORD
       Identifier "ROOT"
       OLEType "CJobDefn"
+      Readonly "0"
       Name "SEQ_ANEXO_2"
       Description "SF-059: secuenciador del ETL Anexo 2. Ejecuta JOB_EXT_ODS_ANX2 y JOB_EXT_MDM_ANX2 y, si ambas terminan bien, JOB_TRF_OBLIGACIONES_ANX2."
       JobType "2"
@@ -12420,12 +12445,14 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0"
       OLEType "CContainerView"
+      Readonly "0"
       Name "V0"
       NextID "5"
    END DSRECORD
    BEGIN DSRECORD
       Identifier "V0S0"
       OLEType "CJSJobActivity"
+      Readonly "0"
       Name "JOB_ACT_EXT_ODS_ANX2"
       StageType "JobActivity"
       NextID "2"
@@ -12437,6 +12464,7 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0S0P1"
       OLEType "CJSActivityOutput"
+      Readonly "0"
       Name "TRG_ODS_OK"
       Partner "V0S3|V0S3P1"
       TriggerType "Conditional"
@@ -12445,6 +12473,7 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0S1"
       OLEType "CJSJobActivity"
+      Readonly "0"
       Name "JOB_ACT_EXT_MDM_ANX2"
       StageType "JobActivity"
       NextID "2"
@@ -12456,6 +12485,7 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0S1P1"
       OLEType "CJSActivityOutput"
+      Readonly "0"
       Name "TRG_MDM_OK"
       Partner "V0S3|V0S3P2"
       TriggerType "Conditional"
@@ -12464,6 +12494,7 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0S2"
       OLEType "CJSJobActivity"
+      Readonly "0"
       Name "JOB_ACT_TRF_OBLIGACIONES_ANX2"
       StageType "JobActivity"
       NextID "2"
@@ -12475,12 +12506,14 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0S2P1"
       OLEType "CJSActivityInput"
+      Readonly "0"
       Name "TRG_SEQ_TO_TRF"
       Partner "V0S3|V0S3P3"
    END DSRECORD
    BEGIN DSRECORD
       Identifier "V0S3"
       OLEType "CJSSequencer"
+      Readonly "0"
       Name "SEQ_AMBAS_OK"
       StageType "Sequencer"
       NextID "4"
@@ -12491,18 +12524,21 @@ BEGIN DSJOB
    BEGIN DSRECORD
       Identifier "V0S3P1"
       OLEType "CJSActivityInput"
+      Readonly "0"
       Name "TRG_ODS_OK"
       Partner "V0S0|V0S0P1"
    END DSRECORD
    BEGIN DSRECORD
       Identifier "V0S3P2"
       OLEType "CJSActivityInput"
+      Readonly "0"
       Name "TRG_MDM_OK"
       Partner "V0S1|V0S1P1"
    END DSRECORD
    BEGIN DSRECORD
       Identifier "V0S3P3"
       OLEType "CJSActivityOutput"
+      Readonly "0"
       Name "TRG_SEQ_TO_TRF"
       Partner "V0S2|V0S2P1"
       TriggerType "Unconditional"

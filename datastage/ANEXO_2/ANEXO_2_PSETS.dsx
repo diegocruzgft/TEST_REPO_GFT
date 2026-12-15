@@ -6,16 +6,17 @@ BEGIN HEADER
    ToolInstanceID "PRY_PLANOS_SALIDA"
    MDISVersion "1.0"
    Date "2026-12-15"
-   Time "12:00:00"
+   Time "12.00.00"
    ServerVersion "11.7.1.0"
 END HEADER
 BEGIN DSPARAMETERSET
    Identifier "PSET_ADMODS"
    DateModified "2026-12-15"
-   TimeModified "12:00:00"
+   TimeModified "12.00.00"
    BEGIN DSRECORD
       Identifier "ROOT"
       OLEType "CParameterSet"
+      Readonly "0"
       Name "PSET_ADMODS"
       Description "SF-044 Anexo 2: grupo de parametros (valores por defecto vacios; PROVISIONAL)"
       ParameterNames "$VAG_ORA_URI_ADMODS,$VAG_ORA_USU_ADMODS,$VAG_ORA_PASS_ADMODS"
@@ -27,10 +28,11 @@ END DSPARAMETERSET
 BEGIN DSPARAMETERSET
    Identifier "PSET_ADMMDM"
    DateModified "2026-12-15"
-   TimeModified "12:00:00"
+   TimeModified "12.00.00"
    BEGIN DSRECORD
       Identifier "ROOT"
       OLEType "CParameterSet"
+      Readonly "0"
       Name "PSET_ADMMDM"
       Description "SF-044 Anexo 2: grupo de parametros (valores por defecto vacios; PROVISIONAL)"
       ParameterNames "$VAG_ORA_USU_ADMODMDM,$VAG_ORA_PASS_ADMODMDM"
@@ -42,10 +44,11 @@ END DSPARAMETERSET
 BEGIN DSPARAMETERSET
    Identifier "PSET_ADMSARC"
    DateModified "2026-12-15"
-   TimeModified "12:00:00"
+   TimeModified "12.00.00"
    BEGIN DSRECORD
       Identifier "ROOT"
       OLEType "CParameterSet"
+      Readonly "0"
       Name "PSET_ADMSARC"
       Description "SF-044 Anexo 2: grupo de parametros (valores por defecto vacios; PROVISIONAL)"
       ParameterNames "$VAG_ODBC_URI_ADMSARC"
@@ -57,10 +60,11 @@ END DSPARAMETERSET
 BEGIN DSPARAMETERSET
    Identifier "PSET_RUTAS"
    DateModified "2026-12-15"
-   TimeModified "12:00:00"
+   TimeModified "12.00.00"
    BEGIN DSRECORD
       Identifier "ROOT"
       OLEType "CParameterSet"
+      Readonly "0"
       Name "PSET_RUTAS"
       Description "SF-044 Anexo 2: grupo de parametros (valores por defecto vacios; PROVISIONAL)"
       ParameterNames "$VAG_RUTA_DATASET"
