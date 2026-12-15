@@ -134,3 +134,9 @@ No hay variables de esquema: Kora no define esquemas ni parámetros de esquema, 
 
 ## 8. Supuestos que siguen abiertos (marcados en el DSX, sin inventar)
 Nombre y tipo de unión de la etapa de cruce (cruce interno provisional); normalización de las llaves (sin normalizar); conector Oracle u ODBC para MDM (provisional); nombre y modo del secuenciador (SEQ_ANEXO_2, paralelo provisional); consumidor del dataset final; alias de cinco columnas de MDM; tipo de parámetro del grupo (13) a verificar al importar.
+
+## 9. Orden de importación en DataStage 11.7
+
+1. `datastage/ANEXO_2/ANEXO_2_PSETS.dsx`: primero, porque los jobs referencian los grupos de parámetros (si el formato del grupo es rechazado, crearlos a mano según la sección 5).
+2. `datastage/ANEXO_2/ANEXO_2_SF059.dsx`: los tres jobs (JOB_EXT_ODS_ANX2, JOB_EXT_MDM_ANX2, JOB_TRF_OBLIGACIONES_ANX2) y el secuenciador SEQ_ANEXO_2.
+3. Compilar los tres jobs y luego el secuenciador; después correr las pruebas E01 a E03 de la sección 3.
