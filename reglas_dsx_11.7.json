@@ -1,0 +1,441 @@
+{
+    "fuente":  "Export real DataStage 11.7 (proyecto PRY_PLANOS_SALIDA, 32 jobs de Volumen Mensual VISA), extraido el 15/12/2026",
+    "nota":  "obligatorios = presentes en el 100% de los registros reales de ese tipo; opcionales = presentes en algunos; cualquier otro atributo es invalido",
+    "oletypes":  {
+                     "CAnnotation":  {
+                                         "registros_en_export":  32,
+                                         "obligatorios":  [
+                                                              "Identifier",
+                                                              "OLEType",
+                                                              "Readonly",
+                                                              "Name",
+                                                              "NextID",
+                                                              "AnnotationType",
+                                                              "AnnotationText",
+                                                              "TextFont",
+                                                              "TextHorizontalJustification",
+                                                              "TextVerticalJustification",
+                                                              "TextColor",
+                                                              "BackgroundColor",
+                                                              "BackgroundTransparent",
+                                                              "BorderVisible"
+                                                          ],
+                                         "opcionales":  [
+
+                                                        ],
+                                         "stagetypes_validos":  [
+
+                                                                ]
+                                     },
+                     "CContainerView":  {
+                                            "registros_en_export":  32,
+                                            "obligatorios":  [
+                                                                 "Identifier",
+                                                                 "OLEType",
+                                                                 "Readonly",
+                                                                 "Name",
+                                                                 "NextID",
+                                                                 "IsTopLevel",
+                                                                 "StageList",
+                                                                 "StageXPos",
+                                                                 "StageYPos",
+                                                                 "StageTypes",
+                                                                 "NextStageID",
+                                                                 "SnapToGrid",
+                                                                 "GridLines",
+                                                                 "ZoomValue",
+                                                                 "StageXSize",
+                                                                 "StageYSize",
+                                                                 "ContainerViewSizing",
+                                                                 "StageNames",
+                                                                 "StageTypeIDs",
+                                                                 "LinkNames",
+                                                                 "LinkHasMetaDatas",
+                                                                 "LinkTypes",
+                                                                 "LinkNamePositionXs",
+                                                                 "LinkNamePositionYs",
+                                                                 "TargetStageIDs",
+                                                                 "SourceStageEffectiveExecutionModes",
+                                                                 "SourceStageRuntimeExecutionModes",
+                                                                 "TargetStageEffectiveExecutionModes",
+                                                                 "TargetStageRuntimeExecutionModes",
+                                                                 "LinkIsSingleOperatorLookup",
+                                                                 "LinkIsSortSequential",
+                                                                 "LinkSortMode",
+                                                                 "LinkPartColMode",
+                                                                 "LinkSourcePinIDs"
+                                                             ],
+                                            "opcionales":  [
+
+                                                           ],
+                                            "stagetypes_validos":  [
+
+                                                                   ]
+                                        },
+                     "CCustomInput":  {
+                                          "registros_en_export":  75,
+                                          "obligatorios":  [
+                                                               "Identifier",
+                                                               "OLEType",
+                                                               "Readonly",
+                                                               "Name",
+                                                               "Partner",
+                                                               "LinkType",
+                                                               "ConditionNotMet",
+                                                               "LookupFail",
+                                                               "MetaBag",
+                                                               "TransactionSize",
+                                                               "TXNBehaviour",
+                                                               "EnableTxGroup",
+                                                               "LinkMinimised"
+                                                           ],
+                                          "opcionales":  [
+                                                             "Properties"
+                                                         ],
+                                          "stagetypes_validos":  [
+
+                                                                 ]
+                                      },
+                     "CCustomOutput":  {
+                                           "registros_en_export":  75,
+                                           "obligatorios":  [
+                                                                "Identifier",
+                                                                "OLEType",
+                                                                "Readonly",
+                                                                "Name",
+                                                                "Partner",
+                                                                "MetaBag",
+                                                                "LeftTextPos",
+                                                                "TopTextPos",
+                                                                "LinkMinimised"
+                                                            ],
+                                           "opcionales":  [
+                                                              "Columns",
+                                                              "Properties"
+                                                          ],
+                                           "stagetypes_validos":  [
+
+                                                                  ]
+                                       },
+                     "CCustomStage":  {
+                                          "registros_en_export":  105,
+                                          "obligatorios":  [
+                                                               "Identifier",
+                                                               "OLEType",
+                                                               "Readonly",
+                                                               "Name",
+                                                               "NextID",
+                                                               "StageType",
+                                                               "AllowColumnMapping",
+                                                               "NextRecordID"
+                                                           ],
+                                          "opcionales":  [
+                                                             "InputPins",
+                                                             "MetaBag",
+                                                             "OutputPins",
+                                                             "Properties"
+                                                         ],
+                                          "stagetypes_validos":  [
+                                                                     "OracleConnectorPX",
+                                                                     "PxDataSet",
+                                                                     "PxSequentialFile",
+                                                                     "PxJoin",
+                                                                     "PxAggregator",
+                                                                     "PxSort",
+                                                                     "PxLookup",
+                                                                     "PxFunnel",
+                                                                     "PxFilter",
+                                                                     "PxPivot"
+                                                                 ]
+                                      },
+                     "CJobDefn":  {
+                                      "registros_en_export":  32,
+                                      "obligatorios":  [
+                                                           "Identifier",
+                                                           "OLEType",
+                                                           "Readonly",
+                                                           "Name",
+                                                           "Description",
+                                                           "NextID",
+                                                           "Container",
+                                                           "FullDescription",
+                                                           "JobVersion",
+                                                           "ControlAfterSubr",
+                                                           "Parameters",
+                                                           "MetaBag",
+                                                           "NULLIndicatorPosition",
+                                                           "IsTemplate",
+                                                           "NLSLocale",
+                                                           "JobType",
+                                                           "Category",
+                                                           "CenturyBreakYear",
+                                                           "NextAliasID",
+                                                           "ParameterFileDDName",
+                                                           "ReservedWordCheck",
+                                                           "TransactionSize",
+                                                           "ValidationStatus",
+                                                           "Uploadable",
+                                                           "PgmCustomizationFlag",
+                                                           "JobReportFlag",
+                                                           "AllowMultipleInvocations",
+                                                           "Act2ActOverideDefaults",
+                                                           "Act2ActEnableRowBuffer",
+                                                           "Act2ActUseIPC",
+                                                           "Act2ActBufferSize",
+                                                           "Act2ActIPCTimeout",
+                                                           "ExpressionSemanticCheckFlag",
+                                                           "TraceOption",
+                                                           "EnableCacheSharing",
+                                                           "RuntimeColumnPropagation",
+                                                           "RelStagesInJobStatus",
+                                                           "WebServiceEnabled",
+                                                           "MFProcessMetaData",
+                                                           "MFProcessMetaDataXMLFileExchangeMethod",
+                                                           "IMSProgType",
+                                                           "CopyLibPrefix",
+                                                           "RecordPerformanceResults"
+                                                       ],
+                                      "opcionales":  [
+                                                         "Dependencies",
+                                                         "JobControlCode",
+                                                         "JobSeqCodeGenOpts",
+                                                         "OrchestrateCode"
+                                                     ],
+                                      "stagetypes_validos":  [
+
+                                                             ]
+                                  },
+                     "CJSActivityInput":  {
+                                              "registros_en_export":  65,
+                                              "obligatorios":  [
+                                                                   "Identifier",
+                                                                   "OLEType",
+                                                                   "Readonly",
+                                                                   "Name",
+                                                                   "Partner",
+                                                                   "LinkType"
+                                                               ],
+                                              "opcionales":  [
+
+                                                             ],
+                                              "stagetypes_validos":  [
+
+                                                                     ]
+                                          },
+                     "CJSActivityOutput":  {
+                                               "registros_en_export":  65,
+                                               "obligatorios":  [
+                                                                    "Identifier",
+                                                                    "OLEType",
+                                                                    "Readonly",
+                                                                    "Name",
+                                                                    "Partner",
+                                                                    "ConditionType",
+                                                                    "LeftTextPos",
+                                                                    "TopTextPos",
+                                                                    "SourceID"
+                                                                ],
+                                               "opcionales":  [
+                                                                  "TriggerExpression"
+                                                              ],
+                                               "stagetypes_validos":  [
+
+                                                                      ]
+                                           },
+                     "CJSExceptionHandler":  {
+                                                 "registros_en_export":  1,
+                                                 "obligatorios":  [
+                                                                      "Identifier",
+                                                                      "OLEType",
+                                                                      "Readonly",
+                                                                      "Name",
+                                                                      "NextID",
+                                                                      "OutputPins",
+                                                                      "ExceptionType",
+                                                                      "StageType"
+                                                                  ],
+                                                 "opcionales":  [
+
+                                                                ],
+                                                 "stagetypes_validos":  [
+                                                                            "CExceptionHandler"
+                                                                        ]
+                                             },
+                     "CJSExecCmdActivity":  {
+                                                "registros_en_export":  5,
+                                                "obligatorios":  [
+                                                                     "Identifier",
+                                                                     "OLEType",
+                                                                     "Readonly",
+                                                                     "Name",
+                                                                     "NextID",
+                                                                     "InputPins",
+                                                                     "OutputPins",
+                                                                     "CmdType",
+                                                                     "Path",
+                                                                     "CheckPoint",
+                                                                     "StageType"
+                                                                 ],
+                                                "opcionales":  [
+
+                                                               ],
+                                                "stagetypes_validos":  [
+                                                                           "CExecCommandActivity"
+                                                                       ]
+                                            },
+                     "CJSJobActivity":  {
+                                            "registros_en_export":  40,
+                                            "obligatorios":  [
+                                                                 "Identifier",
+                                                                 "OLEType",
+                                                                 "Readonly",
+                                                                 "Name",
+                                                                 "NextID",
+                                                                 "InputPins",
+                                                                 "JobType",
+                                                                 "ExecutionType",
+                                                                 "Jobname",
+                                                                 "JobInvocationID",
+                                                                 "ParameterValues",
+                                                                 "CheckPoint",
+                                                                 "StageType"
+                                                             ],
+                                            "opcionales":  [
+                                                               "OutputPins"
+                                                           ],
+                                            "stagetypes_validos":  [
+                                                                       "CJobActivity"
+                                                                   ]
+                                        },
+                     "CJSSequencer":  {
+                                          "registros_en_export":  6,
+                                          "obligatorios":  [
+                                                               "Identifier",
+                                                               "OLEType",
+                                                               "Readonly",
+                                                               "Name",
+                                                               "NextID",
+                                                               "InputPins",
+                                                               "OutputPins",
+                                                               "SequencerType",
+                                                               "StageType"
+                                                           ],
+                                          "opcionales":  [
+
+                                                         ],
+                                          "stagetypes_validos":  [
+                                                                     "CSequencer"
+                                                                 ]
+                                      },
+                     "CJSTerminatorActivity":  {
+                                                   "registros_en_export":  2,
+                                                   "obligatorios":  [
+                                                                        "Identifier",
+                                                                        "OLEType",
+                                                                        "Readonly",
+                                                                        "Name",
+                                                                        "NextID",
+                                                                        "InputPins",
+                                                                        "TerminationType",
+                                                                        "StageType"
+                                                                    ],
+                                                   "opcionales":  [
+
+                                                                  ],
+                                                   "stagetypes_validos":  [
+                                                                              "CTerminatorActivity"
+                                                                          ]
+                                               },
+                     "CJSUserVarsActivity":  {
+                                                 "registros_en_export":  4,
+                                                 "obligatorios":  [
+                                                                      "Identifier",
+                                                                      "OLEType",
+                                                                      "Readonly",
+                                                                      "Name",
+                                                                      "NextID",
+                                                                      "OutputPins",
+                                                                      "Variables",
+                                                                      "StageType"
+                                                                  ],
+                                                 "opcionales":  [
+                                                                    "InputPins"
+                                                                ],
+                                                 "stagetypes_validos":  [
+                                                                            "CUserVarsActivity"
+                                                                        ]
+                                             },
+                     "CTransformerStage":  {
+                                               "registros_en_export":  15,
+                                               "obligatorios":  [
+                                                                    "Identifier",
+                                                                    "OLEType",
+                                                                    "Readonly",
+                                                                    "Name",
+                                                                    "NextID",
+                                                                    "InputPins",
+                                                                    "OutputPins",
+                                                                    "MetaBag",
+                                                                    "ValidationStatus",
+                                                                    "StageType",
+                                                                    "BlockSize",
+                                                                    "SKKeySourceType",
+                                                                    "StageVarsMinimised",
+                                                                    "LoopVarsMaximised",
+                                                                    "MaxLoopIterations"
+                                                                ],
+                                               "opcionales":  [
+                                                                  "StageVars"
+                                                              ],
+                                               "stagetypes_validos":  [
+                                                                          "CTransformerStage"
+                                                                      ]
+                                           },
+                     "CTrxInput":  {
+                                       "registros_en_export":  15,
+                                       "obligatorios":  [
+                                                            "Identifier",
+                                                            "OLEType",
+                                                            "Readonly",
+                                                            "Name",
+                                                            "Partner",
+                                                            "LinkType",
+                                                            "MetaBag",
+                                                            "MultiRow",
+                                                            "LinkMinimised"
+                                                        ],
+                                       "opcionales":  [
+
+                                                      ],
+                                       "stagetypes_validos":  [
+
+                                                              ]
+                                   },
+                     "CTrxOutput":  {
+                                        "registros_en_export":  15,
+                                        "obligatorios":  [
+                                                             "Identifier",
+                                                             "OLEType",
+                                                             "Readonly",
+                                                             "Name",
+                                                             "Partner",
+                                                             "Reject",
+                                                             "ErrorPin",
+                                                             "RowLimit",
+                                                             "Columns",
+                                                             "MetaBag",
+                                                             "LeftTextPos",
+                                                             "TopTextPos",
+                                                             "LinkMinimised"
+                                                         ],
+                                        "opcionales":  [
+                                                           "Constraint",
+                                                           "ParsedConstraint",
+                                                           "StageVars"
+                                                       ],
+                                        "stagetypes_validos":  [
+
+                                                               ]
+                                    }
+                 }
+}
