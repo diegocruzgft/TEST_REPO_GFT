@@ -1,0 +1,33 @@
+BEGIN HEADER
+   CharacterSet "CP1252"
+   ExportingTool "IBM InfoSphere DataStage Export"
+   ToolVersion "8"
+   ServerName "LDBOG284V"
+   ToolInstanceID "PRY_PLANOS_SALIDA"
+   MDISVersion "1.0"
+   Date "2026-12-14"
+   Time "12:00:00"
+   ServerVersion "11.7.1.0"
+END HEADER
+BEGIN DSPARAMETERSET
+   Identifier "PSET_ADMODS"
+   DateModified "2026-12-14"
+   TimeModified "12:00:00"
+   Name "PSET_ADMODS"
+   Description "Conexion al almacen operacional ADMODS (Oracle)"
+   ShortDescription "Conexion al almacen operacional ADMODS (Oracle)"
+   ParameterNames "VAG_ORA_SCHEMA_ADMODS"
+   ParameterTypes "0"
+   ParameterDefaults ""
+END DSPARAMETERSET
+BEGIN DSPARAMETERSET
+   Identifier "PSET_RUTAS"
+   DateModified "2026-12-14"
+   TimeModified "12:00:00"
+   Name "PSET_RUTAS"
+   Description "Rutas de archivos del proceso Volumen Mensual VISA"
+   ShortDescription "Rutas de archivos del proceso Volumen Mensual VISA"
+   ParameterNames "VAG_RUTA_SALIDA"
+   ParameterTypes "0"
+   ParameterDefaults ""
+END DSPARAMETERSET

@@ -3,7 +3,9 @@
 Uso: python3 pruebas_logica.py archivo.dsx"""
 import re, sys, math, sqlite3
 
-txt = open(sys.argv[1], encoding="cp1252").read()
+full = open(sys.argv[1], encoding="cp1252").read()
+def job_txt(n): return re.search(r'BEGIN DSJOB\n\s+Identifier "%s".*?\nEND DSJOB' % n, full, re.S).group(0)
+txt = job_txt("JOB_TRF_VOLUMEN_TRX_VOLM")
 res = []
 def t(n, ok, d=""): res.append((n, ok, d)); print(("OK    " if ok else "FALLA ") + n + (f" [{d}]" if d else ""))
 
@@ -32,7 +34,7 @@ t("P09 AVP alimenta FACT_AVAN_ATMPROPIO e INTX_AVAN_PROPIO_ELECTR (hecho GAP-015
 t("P10 CIM plan 10500 -> INTERESMORA; otro plan -> INTERESCTE; 10501 no es corriente", ev(der["INTERESMORA_CONTEO"], fila("CIM", 1, plan=10500)) == 1 and ev(der["INTERESCTE_CONTEO"], fila("CIM", 1, plan=999)) == 1 and ev(der["INTERESCTE_CONTEO"], fila("CIM", 1, plan=10501)) == 0)
 t("P11 tipo no listado no alimenta ninguna metrica", all(ev(der[k], fila("ZZZ", 50)) == 0 for k in der))
 
-sql = re.search(r'SelectStatement "([^"]+)"', txt).group(1).replace("#VAP_ETL_FECHA_ULT_CORTE#", "20260930")
+sql = re.search(r'SelectStatement "([^"]+)"', job_txt("JOB_EXT_VOLUMEN_TRX_VOLM")).group(1).replace("#VAP_ETL_FECHA_ULT_CORTE#", "20260930")
 def montar(param_rows):
     c = sqlite3.connect(":memory:"); c.create_function("TO_NUMBER", 1, lambda x: int(x))
     c.executescript("""create table FCT_TRX_MONETARIA(NUM_DIM_CUENTA_TC_SK,NUM_VALOR_TRX,STR_NUM_REFERENCIA,STR_NUM_TARJETA,STR_CANAL_TRX,NUM_PLAN_TRX,NUM_DIM_TIPO_TRANSACCION_SK,NUM_DIM_TIEMPO_APLCCNTRX_SK);
