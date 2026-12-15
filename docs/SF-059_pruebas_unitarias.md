@@ -101,3 +101,36 @@ Registrar para cada prueba: fecha, ejecutor, resultado (aprobada/falla) y eviden
 - Ejecutadas aquí: 36 chequeos estructurales y 3 pruebas negativas del validador (39 pruebas).
 - Pendientes en DataStage: 24 pruebas (E01 a E24).
 - Lo que Kora deja abierto (cruce, tipos de datos, conexión MDM, secuenciador, consumo del dataset final) no tiene criterio de aprobación definido; las pruebas E07, E13 a E18 y E24 solo recogen evidencia para esa decisión.
+
+## 5. Grupos de parámetros (Parameter Sets) — SF-044, 15/12/2026
+
+Archivo: `datastage/ANEXO_2/ANEXO_2_PSETS.dsx` (se genera con `python3 tools/generar_parameter_sets.py datastage/ANEXO_2/ANEXO_2_PSETS.dsx`). **El formato del registro de grupo de parámetros se escribió sin un export de referencia y NO está verificado**: si DataStage lo rechaza al importar, crear los cuatro grupos a mano en Designer con esta tabla. Los valores por defecto quedan vacíos (no constan en Kora).
+
+| Grupo | Variable | Tipo | Quién la usa |
+|---|---|---|---|
+| PSET_ADMODS | $VAG_ORA_URI_ADMODS | texto | JOB_EXT_ODS_ANX2 (servidor) |
+| PSET_ADMODS | $VAG_ORA_USU_ADMODS | texto | JOB_EXT_ODS_ANX2 (usuario) |
+| PSET_ADMODS | $VAG_ORA_PASS_ADMODS | cifrado | JOB_EXT_ODS_ANX2 (contraseña) |
+| PSET_ADMMDM | $VAG_ORA_USU_ADMODMDM | texto | JOB_EXT_MDM_ANX2 (usuario; nombre del documento fuente, en duda en Kora) |
+| PSET_ADMMDM | $VAG_ORA_PASS_ADMODMDM | cifrado | JOB_EXT_MDM_ANX2 (contraseña; en duda en Kora) |
+| PSET_ADMSARC | $VAG_ODBC_URI_ADMSARC | texto | JOB_EXT_MDM_ANX2 (origen; hoy así en el documento fuente, en duda en Kora) |
+| PSET_RUTAS | $VAG_RUTA_DATASET | texto | los cinco datasets (ruta base) |
+
+No hay variables de esquema: Kora no define esquemas ni parámetros de esquema, y no se inventaron.
+
+## 6. Casos de datos adicionales para el equipo (no ejecutados aquí)
+
+| ID | Job | Entrada | Esperado | Criterio |
+|---|---|---|---|---|
+| E25 | JOB_EXT_ODS_ANX2 | Transacción con columnas nulas (por ejemplo monto o fecha vacíos) | La fila llega al dataset con la columna vacía, sin error de conversión | Conteo igual al query; registrar columnas nulas |
+| E26 | JOB_EXT_MDM_ANX2 | Producto con contrato sin identificación vigente o con columnas nulas | Solo las filas que cumplen los filtros de activos; los nulos pasan vacíos | Conteo igual al query; sin filas inactivas |
+| E27 | JOB_TRF_OBLIGACIONES_ANX2 | 3 productos en ODS y 2 en MDM (1 sin pareja) | Con cruce interno: filas = productos con pareja; el que no tiene pareja no aparece | Conteo esperado documentado por el equipo; el tipo de cruce está pendiente en Kora |
+| E28 | JOB_TRF_OBLIGACIONES_ANX2 | Llave nula en una entrada | La fila no cruza | Registrar si se pierde o se rechaza |
+| E29 | JOB_TRF_OBLIGACIONES_ANX2 | Conteos | Filas de DS_OBLIGACIONES_ANX2 = filas con pareja; columnas = 75 | Comparar contra una consulta de control del equipo |
+
+## 7. Pruebas automatizadas en el repositorio
+
+`tests/test_sf059_dsx.py` (16 pruebas unittest): 7 sobre el DSX válido (36 chequeos del validador, 4 jobs, 52+23+75 columnas, llave del cruce, rutas parametrizadas, secuenciador), 3 sobre los grupos de parámetros (variables usadas declaradas, valores vacíos, tamaños) y 6 negativas con copias dañadas. Comando: `python3 -m unittest discover -s tests -v`. Resultado el 15/12/2026: 16 de 16 pasan.
+
+## 8. Supuestos que siguen abiertos (marcados en el DSX, sin inventar)
+Nombre y tipo de unión de la etapa de cruce (cruce interno provisional); normalización de las llaves (sin normalizar); conector Oracle u ODBC para MDM (provisional); nombre y modo del secuenciador (SEQ_ANEXO_2, paralelo provisional); consumidor del dataset final; alias de cinco columnas de MDM; tipo de parámetro del grupo (13) a verificar al importar.

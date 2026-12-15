@@ -1,0 +1,71 @@
+BEGIN HEADER
+   CharacterSet "CP1252"
+   ExportingTool "IBM InfoSphere DataStage Export"
+   ToolVersion "8"
+   ServerName "LDBOG284V"
+   ToolInstanceID "PRY_PLANOS_SALIDA"
+   MDISVersion "1.0"
+   Date "2026-12-15"
+   Time "12:00:00"
+   ServerVersion "11.7.1.0"
+END HEADER
+BEGIN DSPARAMETERSET
+   Identifier "PSET_ADMODS"
+   DateModified "2026-12-15"
+   TimeModified "12:00:00"
+   BEGIN DSRECORD
+      Identifier "ROOT"
+      OLEType "CParameterSet"
+      Name "PSET_ADMODS"
+      Description "SF-044 Anexo 2: grupo de parametros (valores por defecto vacios; PROVISIONAL)"
+      ParameterNames "$VAG_ORA_URI_ADMODS,$VAG_ORA_USU_ADMODS,$VAG_ORA_PASS_ADMODS"
+      ParameterPrompts "Servicio Oracle de ADMODS,Usuario de ADMODS,Contrasena de ADMODS"
+      ParameterDefaults ",,"
+      ParameterTypes "0,0,1"
+   END DSRECORD
+END DSPARAMETERSET
+BEGIN DSPARAMETERSET
+   Identifier "PSET_ADMMDM"
+   DateModified "2026-12-15"
+   TimeModified "12:00:00"
+   BEGIN DSRECORD
+      Identifier "ROOT"
+      OLEType "CParameterSet"
+      Name "PSET_ADMMDM"
+      Description "SF-044 Anexo 2: grupo de parametros (valores por defecto vacios; PROVISIONAL)"
+      ParameterNames "$VAG_ORA_USU_ADMODMDM,$VAG_ORA_PASS_ADMODMDM"
+      ParameterPrompts "Usuario de ADMMDM (nombre de variable segun el documento fuente; en duda en Kora),Contrasena de ADMMDM (en duda en Kora)"
+      ParameterDefaults ","
+      ParameterTypes "0,1"
+   END DSRECORD
+END DSPARAMETERSET
+BEGIN DSPARAMETERSET
+   Identifier "PSET_ADMSARC"
+   DateModified "2026-12-15"
+   TimeModified "12:00:00"
+   BEGIN DSRECORD
+      Identifier "ROOT"
+      OLEType "CParameterSet"
+      Name "PSET_ADMSARC"
+      Description "SF-044 Anexo 2: grupo de parametros (valores por defecto vacios; PROVISIONAL)"
+      ParameterNames "$VAG_ODBC_URI_ADMSARC"
+      ParameterPrompts "Origen/DSN usado hoy por la conexion MDM (en duda en Kora)"
+      ParameterDefaults ""
+      ParameterTypes "0"
+   END DSRECORD
+END DSPARAMETERSET
+BEGIN DSPARAMETERSET
+   Identifier "PSET_RUTAS"
+   DateModified "2026-12-15"
+   TimeModified "12:00:00"
+   BEGIN DSRECORD
+      Identifier "ROOT"
+      OLEType "CParameterSet"
+      Name "PSET_RUTAS"
+      Description "SF-044 Anexo 2: grupo de parametros (valores por defecto vacios; PROVISIONAL)"
+      ParameterNames "$VAG_RUTA_DATASET"
+      ParameterPrompts "Ruta base de los datasets (con separador final)"
+      ParameterDefaults ""
+      ParameterTypes "0"
+   END DSRECORD
+END DSPARAMETERSET
