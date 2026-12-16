@@ -39101,7 +39101,7 @@ Tipo de Proceso: Transformación
       Properties "CCustomProperty"
       BEGIN DSSUBRECORD
          Name "operator"
-         Value "innerjoin"
+         Value "leftouterjoin"
       END DSSUBRECORD
       BEGIN DSSUBRECORD
          Name "key"
