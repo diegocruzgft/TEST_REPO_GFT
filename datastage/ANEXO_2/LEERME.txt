@@ -1,0 +1,38 @@
+SF-059 - ETL Anexo 2 (DataStage 11.7) - LEERME
+==============================================
+
+Archivo: datastage/ANEXO_2/ANEXO_2_SF059.dsx
+Origen: copia byte a byte de ejemplo_ANEXO_2_SF059.dsx (raiz de main). No se modifico ningun registro, atributo ni valor.
+Estado: la importacion y la compilacion en DataStage NO se han probado. Quedan pendientes de la prueba del usuario.
+
+1. Contenido (4 jobs)
+   - JOB_EXT_ODS_ANX2          extraccion Oracle ODS -> DS_EXT_ODS_ANX2
+   - JOB_EXT_MDM_ANX2          extraccion Oracle MDM -> DS_EXT_MDM_ANX2
+   - JOB_TRF_OBLIGACIONES_ANX2 join por NRO_PRODUCTO -> DS_OBLIGACIONES_ANX2
+   - SEQ_ANEXO_2               secuencia que llama a los tres jobs
+
+2. Antes de importar: crear los Parameter Sets en el Designer
+   El archivo no trae bloques DSPARAMETERSET (no se importan). Los jobs solo los referencian.
+   - PSET_RUTAS (ya existe en el servidor): VAG_RUTA_DATASET, VAG_RUTA_TMP, VAG_RUTA_ENTRADA, VAG_RUTA_SALIDA
+   - PSET_ADMODS (ya existe en el servidor): $VAG_ORA_URI_ADMODS, $VAG_ORA_USU_ADMODS, $VAG_ORA_PASS_ADMODS, VAG_ORA_SCHEMA_ADMODS
+   - PSET_ADMMDM (CREAR): variables que usa el DSX: $VAG_ORA_USU_ADMODMDM y $VAG_ORA_PASS_ADMODMDM (tipo texto; la contrasena como tipo cifrado). Valores a cargo del usuario.
+   - PSET_ADMSARC (CREAR): variable que usa el DSX: $VAG_ODBC_URI_ADMSARC (tipo texto). Valor a cargo del usuario.
+   No hay usuarios ni contrasenas escritos en el archivo; todo va por parametro.
+   Parametro propio de los jobs: VAP_FECHA_OPERACION (texto; el DSX trae por defecto 20260423, es el valor del ejemplo).
+
+3. Orden de compilacion
+   1) JOB_EXT_ODS_ANX2
+   2) JOB_EXT_MDM_ANX2
+   3) JOB_TRF_OBLIGACIONES_ANX2
+   4) SEQ_ANEXO_2 (al final, porque depende de los tres jobs)
+
+4. Decisiones provisionales (Kora no las define; se dejan como vienen en el ejemplo)
+   - Tipo de cruce: inner join por NRO_PRODUCTO (Kora lo deja como pregunta abierta: cruce interno o izquierdo, transacciones sin producto).
+   - Llave: ODS.NRO_PRODUCTO contra MDM.NUM_PRODUCTO. El ejemplo crea el alias NRO_PRODUCTO en el SQL de MDM a partir de ADMIN_CONTRACT_ID, sin normalizar ceros ni longitud (Kora lo deja pendiente).
+   - Roles duplicados por producto (1000001, 1000003, 1000017): el ejemplo trae todos los roles, no solo el titular (pendiente en Kora).
+   - Conexion MDM: el servidor apunta a #PSET_ADMSARC.$VAG_ODBC_URI_ADMSARC# y usuario/contrasena a PSET_ADMMDM (Kora pregunta cuales son las variables correctas de PSET_ADMMDM y si la conexion es Oracle u ODBC).
+   - Sufijo _ANX2 y extracciones en paralelo: como en el ejemplo. Kora deja ambos pendientes.
+   - Nombres de jobs, secuencia y data sets: los del ejemplo.
+
+5. Formato
+   CP1252 sin BOM, saltos CRLF. El .gitattributes de la raiz fija *.dsx text eol=crlf para que el checkout entregue CRLF.
