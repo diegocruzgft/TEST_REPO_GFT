@@ -1,0 +1,38 @@
+SF-043 - BOC - ETL - Conciliacion Volumen Mensual VISA (HU-01)
+Archivo: datastage/VISA/VOLUMEN_MENSUAL_VISA_SF043.dsx
+Base: VOLUMEN_MENSUAL_VISA_REAL.dsx (export real de 32 jobs, PRY_PLANOS_SALIDA, LDBOG284V).
+ESTADO: la importacion y la compilacion en DataStage NO se han probado. Quedan pendientes de la prueba del usuario.
+
+1. ANTES DE IMPORTAR
+- Los Parameter Sets PSET_RUTAS y PSET_ADMODS deben existir en el proyecto (este DSX no trae bloques DSPARAMETERSET).
+- Este DSX no contiene DSEXECJOB ni archivos de Parameter Set. Nombres de jobs, stages, links, categorias y secuencias sin cambio.
+
+2. ORDEN DE IMPORTACION Y COMPILACION
+a) Importar el DSX completo (32 jobs).
+b) Compilar primero los 14 jobs JOB_EXT_*.
+c) Compilar los 15 jobs JOB_TRF_* (en especial JOB_TRF_VOLUMEN_VISA_ANT4_VOLM_03).
+d) Compilar JOB_LOD_VOLUMEN_MENSUAL.
+e) Compilar SEQ_LOD_VOLUMEN_MENSUAL y al final SEQ_PPAL_VOLUMEN_MENSUAL.
+Jobs modificados (recompilar obligatoriamente): JOB_EXT_VOLUMEN_TRX_VOLM y JOB_TRF_VOLUMEN_VISA_ANT4_VOLM_03.
+
+3. CAMBIOS APLICADOS (fuente: Kora, slot registro_gaps de HU-01)
+- GAP-047 | JOB_EXT_VOLUMEN_TRX_VOLM | stage del conector Oracle de transacciones (SQL, lineas 6550 y 6801 del DSX)
+  Antes:   ...TBL_PARAMETROS_CODTRX_TASA CODTRX_TASA_SRC_RM
+  Despues: (select distinct STR_CODIGO_TRANSACCION, STR_ESTADO, STR_RANGO_VALOR, STR_TIPO_OPERACION from ...TBL_PARAMETROS_CODTRX_TASA) CODTRX_TASA_SRC_RM
+- GAP-018 | JOB_TRF_VOLUMEN_VISA_ANT4_VOLM_03 | stage JN_VOLUMEN_VISA (PxJoin, linea 39104)
+  Antes:   operator = innerjoin
+  Despues: operator = leftouterjoin (clave STR_DIM_CUE_BIN_NK sin cambio)
+
+4. DECISIONES PROVISIONALES
+- GAP-047: Kora dice "DISTINCT en el cruce con TBL_PARAMETROS_CODTRX_TASA" sin indicar donde. Se aplico sobre las columnas usadas de la tabla de parametros (vista en linea), no sobre toda la fila de transacciones, para no colapsar transacciones legitimas iguales. Si un codigo tuviera filas activas con distinto STR_TIPO_OPERACION, DISTINCT no las unifica.
+- GAP-047: los metadatos del constructor de SQL (lista Tables y WhereClause) no se modificaron; el SQL ejecutado es el SelectStatement editado.
+- GAP-018: se tomo como lado izquierdo la entrada facturacion (LNK_DS_TRF_VOLUMEN_VISA_02, primera en InputPins). Los BIN que existan solo en la rama de plasticos siguen sin pasar. Las columnas de salida del join y del Transformer ya son Nullable.
+
+5. NO APLICADO (ver docs/SF-043_pruebas_unitarias.md)
+- GAP-018 parte "reportar como excepcion": requiere un stage/link/archivo nuevo que no existe en el export.
+- GAP-017 (filtro de fecha en JOB_TRF_VOLUMEN_VISA_VOLM_01): ese job solo tiene stages Join y DataSet; no hay stage donde poner el filtro y Kora no define el filtro exacto.
+- GAP-014 (redondeo hacia arriba): Kora deja sin definir la precision y el tratamiento de reversos y signos; el DSX no tiene hoy ningun redondeo que modificar.
+- GAP-003, GAP-004, GAP-016, GAP-030, GAP-035, GAP-038 y los trasladados a funcional: sin cambio tecnico definido en el DSX.
+
+6. FORMATO
+CP1252 sin BOM, fin de linea CRLF. .gitattributes: *.dsx text eol=crlf. Validado con validar_dsx.ps1 (Errores: 0).
