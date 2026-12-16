@@ -1,0 +1,67 @@
+SOSTENIBILIDAD_SF044.dsx - ETL Reporte de Sostenibilidad (SF-044), DataStage 11.7
+Generado el 16/12/2026. La importacion y la compilacion en DataStage NO se han probado:
+quedan pendientes de prueba del usuario.
+
+CONTENIDO (5 disenos, sin ejecutables)
+  JOB_EXT_BANKTRADE_SOST      Oracle Connector (PSET_ADMTRADE) -> DS_EXT_BANKTRADE_SOST.ds   molde: JOB_EXT_ODS_ANX2
+  JOB_EXT_ODS_SOST            Oracle Connector (PSET_ADMODS)   -> DS_EXT_ODS_SOST.ds         molde: JOB_EXT_ODS_ANX2
+  JOB_EXT_SARC_SOST           Oracle Connector (PSET_ADMSARC)  -> DS_EXT_SARC_SOST.ds        molde: JOB_EXT_ODS_ANX2
+  JOB_TRF_OBLIGACIONES_SOST   3 Data Set -> Funnel FN_OBLIGACIONES_SOST -> DS_OBLIGACIONES_SOST.ds
+                              molde: JOB_TRF_OBLIGACIONES_ANX2 (Data Sets) y registro PxFunnel de VOLUMEN_MENSUAL_VISA_REAL.dsx
+  SEQ_SOSTENIBILIDAD          molde: SEQ_ANEXO_2
+
+ORDEN DE IMPORTACION
+  1. Crear antes en el Designer los grupos de parametros que falten (ver abajo).
+  2. Importar SOSTENIBILIDAD_SF044.dsx (un solo archivo con los 5 disenos).
+  3. Compilar en este orden: JOB_EXT_BANKTRADE_SOST, JOB_EXT_ODS_SOST, JOB_EXT_SARC_SOST,
+     JOB_TRF_OBLIGACIONES_SOST y, al final, SEQ_SOSTENIBILIDAD.
+  4. Ejecutar SEQ_SOSTENIBILIDAD con VAP_FECHA_CORTE (DDMMYYYY).
+
+PARAMETROS
+  VAP_FECHA_CORTE (DDMMYYYY): JOB_EXT_ODS_SOST y SEQ_SOSTENIBILIDAD. Valor por defecto 30092026
+  (el literal del query original); cambiarlo en cada ejecucion.
+  Todos los jobs llevan PSET_RUTAS (ParamType 13).
+
+GRUPOS DE PARAMETROS (Parameter Sets)
+  Existen en el servidor (segun la plantilla):
+    PSET_RUTAS   VAG_RUTA_DATASET (y VAG_RUTA_TMP, VAG_RUTA_ENTRADA, VAG_RUTA_SALIDA), sin $
+    PSET_ADMODS  $VAG_ORA_URI_ADMODS, $VAG_ORA_USU_ADMODS, $VAG_ORA_PASS_ADMODS
+  A CREAR por el usuario antes de compilar (variables tal como las usa el DSX, todas de texto;
+  la contrasena con tipo Encrypted):
+    PSET_ADMTRADE
+      $VAG_ORA_URI_ADMTRADE    (servidor/servicio Oracle de BankTrade)
+      $VAG_ORA_USU_ADMTRADE
+      $VAG_ORA_PASS_ADMTRADE
+    PSET_ADMSARC
+      $VAG_ODBC_URI_ADMSARC    (el nombre dice ODBC pero se usa con Oracle Connector, como se decidio)
+      $VAG_ODBC_USU_ADMSARC
+      $VAG_ODBC_PASS_ADMSARC
+  El DSX no contiene usuarios ni contrasenas en claro.
+
+COLUMNAS
+  Las 3 extracciones devuelven las mismas 60 columnas, todas varchar(80), en el orden del slot main
+  de Kora (archivos_de_consultas). La primera es FUENTE ('BANKTRADE', 'ODS' o 'SARC'). Las columnas
+  que una fuente no tiene van como ' ' AS <COLUMNA> en su propio SQL. El Funnel une las 3 entradas
+  con las 60 columnas.
+
+SUPUESTOS
+  1. SQL de cada fuente = el del slot de Kora, con los ajustes pedidos: sin ; ni ORDER BY (SARC),
+     fecha de ODS como '#VAP_FECHA_CORTE#' (2 lugares), alias en mayusculas sin comillas, columna
+     FUENTE y relleno ' '. En ODS y SARC las expresiones se reordenaron al orden de las 60 columnas;
+     el resto del SQL no se modifico.
+  2. BANKTRADE usa SYSDATE-30 para la tasa de cambio (mes anterior a la ejecucion), como el original.
+  3. SARC no tiene filtro de fecha: trae todas las obligaciones con movimiento en estado '1'.
+  4. Las columnas DATE y numericas viajan como varchar(80) (conversion por defecto del conector);
+     el formato de fecha depende de la sesion Oracle. No se agregaron TO_CHAR (no estan en el SQL
+     entregado). Si algun valor excede 80 caracteres, el conector fallara por truncamiento.
+  5. Los 3 jobs EXT conservan las propiedades del Oracle Connector del molde (variante 11g, ArraySize
+     2000, etc.); no se probaron contra BankTrade, ODS ni SARC.
+  6. Funnel sin OrchestrateCode (DataStage lo genera al compilar). Sin tipo de Funnel distinto de
+     'funnel' (continuous). Orden de lectura de las entradas: BANKTRADE, ODS, SARC.
+  7. Fecha y hora del HEADER: 2026-12-16 18.00.00 (formato con puntos).
+
+PENDIENTES
+  - Confirmar que el usuario de conexion de SARC ve las tablas TBL* sin prefijo de esquema.
+  - Crear PSET_ADMTRADE y PSET_ADMSARC con sus variables (arriba).
+  - Probar importacion, compilacion y ejecucion en DataStage 11.7.
+  - Confirmar el valor por defecto de VAP_FECHA_CORTE.
