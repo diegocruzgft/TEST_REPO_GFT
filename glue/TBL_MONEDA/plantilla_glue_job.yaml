@@ -1,0 +1,57 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Job de Glue que carga el catalogo de monedas TBL_MONEDA (SF-059)
+
+Parameters:
+  RolGlue:
+    Type: String
+    Description: ARN del rol; debe leer el script en S3 y los secretos
+  RutaScript:
+    Type: String
+    Description: Ruta s3:// de glue_mra_tbl_moneda.py
+  ConexionGlue:
+    Type: String
+    Description: Conexion de Glue con acceso de red a las bases Oracle
+  SecretoMra:
+    Type: String
+  SecretoStg:
+    Type: String
+  SecretoSam:
+    Type: String
+  EsquemaMra:
+    Type: String
+  EsquemaStg:
+    Type: String
+  ConsultaSam:
+    Type: String
+    Description: SELECT que devuelve codigo y descripcion, en ese orden
+
+Resources:
+  JobTblMoneda:
+    Type: AWS::Glue::Job
+    Properties:
+      Name: glue-mra-tbl-moneda
+      Role: !Ref RolGlue
+      Command:
+        Name: pythonshell
+        PythonVersion: "3.9"
+        ScriptLocation: !Ref RutaScript
+      MaxCapacity: 0.0625
+      MaxRetries: 0
+      Timeout: 30
+      ExecutionProperty:
+        MaxConcurrentRuns: 1
+      Connections:
+        Connections:
+          - !Ref ConexionGlue
+      DefaultArguments:
+        "--additional-python-modules": "oracledb"
+        "--secreto_mra": !Ref SecretoMra
+        "--secreto_stg": !Ref SecretoStg
+        "--secreto_sam": !Ref SecretoSam
+        "--esquema_mra": !Ref EsquemaMra
+        "--esquema_stg": !Ref EsquemaStg
+        "--consulta_sam": !Ref ConsultaSam
+
+Outputs:
+  NombreJob:
+    Value: !Ref JobTblMoneda
